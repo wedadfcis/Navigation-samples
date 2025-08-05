@@ -1,0 +1,62 @@
+package com.example.navigation.ui.components.shared_element_example
+
+import androidx.compose.animation.AnimatedVisibilityScope
+import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.SharedTransitionScope
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
+
+@OptIn(ExperimentalSharedTransitionApi::class)
+@Composable
+fun SharedTransitionScope.DetailsScreen(
+    modifier: Modifier = Modifier,
+    resId: Int,
+    text: String,
+    animatedVisibilityScope: AnimatedVisibilityScope
+) {
+    Column(
+        modifier = modifier
+            .fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Image(
+            painter = painterResource(id = resId),
+            contentDescription = null,
+            modifier = Modifier
+                .aspectRatio(16 / 9f)
+                .weight(1f)
+                .sharedElement(
+                    rememberSharedContentState(key = "image/$resId"),
+                    animatedVisibilityScope = animatedVisibilityScope,
+                    boundsTransform = {_, _ ->
+                        tween(1000)
+                    }
+                )
+
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+        Text(
+            text = text,
+            modifier = Modifier
+                .weight(1f)
+                .sharedElement(
+                    rememberSharedContentState(key = "text/$text"),
+                    animatedVisibilityScope = animatedVisibilityScope,
+                    boundsTransform = {_, _ ->
+                        tween(1000)
+                    }
+                )
+        )
+    }
+}

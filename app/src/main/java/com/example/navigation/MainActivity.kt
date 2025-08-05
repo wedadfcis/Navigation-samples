@@ -11,6 +11,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.navigation.ui.components.example.ProfileNavigation
+import com.example.navigation.ui.components.shared_element_example.SharedElementsNavigation
+import com.example.navigation.ui.navigation.AppNavigation
 import com.example.navigation.ui.theme.NavigationTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,7 +22,9 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             NavigationTheme {
-
+                //AppNavigation()
+                 SharedElementsNavigation()
+               // ProfileNavigation()
             }
         }
     }
